@@ -1,34 +1,62 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-3XD3M40V45"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-3XD3M40V45');
-</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>SmartCalc - Free Online Calculators</title>
+    <!-- SEO Title and Description -->
+    <title>SmartCalc - Free Online Calculators for Everyone</title>
 
-    <meta name="description" content="Use SmartCalc for free online calculations, including percentage, GST, income tax, salary, profit and loss, loan EMI, discount and more.">
+    <meta name="description" content="Use SmartCalc free online calculators for percentage, GST, profit and loss, income tax, salary, discount, loan EMI, currency conversion, age and markup calculations.">
 
-    <meta name="keywords" content="online calculator, free calculator, percentage calculator, GST calculator, income tax calculator, salary calculator, loan EMI calculator">
+    <meta name="keywords" content="free online calculator, percentage calculator, GST calculator, profit and loss calculator, income tax calculator Pakistan, salary calculator, discount calculator, loan EMI calculator, currency converter, age calculator, markup calculator">
 
+    <meta name="author" content="SmartCalc">
     <meta name="robots" content="index, follow">
-    <meta name="google-site-verification" content="a6H4RCuhVUyhziZMeFnFkdcrhJLfCSkNWnt2hdxTuvA">
+
+    <link rel="canonical" href="https://ra7643655-tech.github.io/smartcalc/">
 
     <meta name="theme-color" content="#2563eb">
+
+    <!-- Social Media SEO -->
+    <meta property="og:title" content="SmartCalc - Free Online Calculators">
+    <meta property="og:description" content="Calculate percentages, GST, salary, tax, profit, discounts and more with SmartCalc.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ra7643655-tech.github.io/smartcalc/">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="SmartCalc - Free Online Calculators">
+    <meta name="twitter:description" content="Free and easy online calculators for everyday calculations.">
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3XD3M40V45"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-3XD3M40V45');
+    </script>
+
+    <!-- Structured Data for Google -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "SmartCalc",
+      "url": "https://ra7643655-tech.github.io/smartcalc/",
+      "description": "Free online calculators for percentage, GST, salary, tax, profit and loss, discounts, loans and more."
+    }
+    </script>
 
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
@@ -39,7 +67,7 @@
         }
 
         header {
-            background: #ffffff;
+            background: white;
             padding: 18px 7%;
             display: flex;
             justify-content: space-between;
@@ -54,6 +82,7 @@
             font-size: 25px;
             font-weight: bold;
             color: #2563eb;
+            text-decoration: none;
         }
 
         nav a {
@@ -82,7 +111,7 @@
         .hero p {
             color: #64748b;
             font-size: 17px;
-            max-width: 650px;
+            max-width: 700px;
             margin: auto;
         }
 
@@ -127,7 +156,7 @@
         }
 
         .calculator-card {
-            background: #ffffff;
+            background: white;
             padding: 25px;
             border-radius: 14px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.05);
@@ -142,8 +171,14 @@
 
         .calculator-card h3 {
             font-size: 19px;
-            margin-bottom: 18px;
+            margin-bottom: 12px;
             color: #1e293b;
+        }
+
+        .calculator-card p {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 15px;
         }
 
         .field {
@@ -212,6 +247,12 @@
             margin-bottom: 12px;
         }
 
+        .info-section h3 {
+            margin-top: 18px;
+            margin-bottom: 7px;
+            font-size: 17px;
+        }
+
         .info-section p {
             color: #64748b;
             margin-bottom: 12px;
@@ -224,7 +265,7 @@
 
         .faq-item h3 {
             font-size: 16px;
-            margin-bottom: 6px;
+            margin: 0 0 6px;
         }
 
         .faq-item p {
@@ -263,7 +304,7 @@
             }
 
             nav a {
-                margin: 0 8px;
+                margin: 0 7px;
                 font-size: 13px;
             }
 
@@ -285,12 +326,13 @@
 <body>
 
 <header>
-    <div class="logo">SmartCalc</div>
+    <a href="#home" class="logo">SmartCalc</a>
 
     <nav>
         <a href="#home">Home</a>
         <a href="#calculators">Calculators</a>
         <a href="#about">About</a>
+        <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
     </nav>
 </header>
@@ -299,15 +341,17 @@
     <h1>Free Online Calculators</h1>
 
     <p>
-        Calculate percentages, taxes, salary, profit, discounts,
-        loan payments and more with SmartCalc.
+        SmartCalc provides free online calculators for percentage,
+        GST, income tax, salary, profit and loss, discounts,
+        loan EMI and everyday financial calculations.
     </p>
 
     <div class="search-box">
         <input
             type="text"
             id="searchInput"
-            placeholder="Search a calculator..."
+            placeholder="Search for a calculator..."
+            aria-label="Search calculators"
             oninput="searchCalculators()"
         >
     </div>
@@ -315,336 +359,362 @@
 
 <main>
 
-    <section id="calculators">
+<section id="calculators">
 
-        <div class="section-heading">
-            <h2>Our Calculators</h2>
-            <p>Select a calculator and get your result instantly.</p>
+    <div class="section-heading">
+        <h2>Online Calculators</h2>
+        <p>Choose a calculator and get your result instantly.</p>
+    </div>
+
+    <div class="calculator-grid" id="calculatorGrid">
+
+        <!-- 1 Percentage Calculator -->
+
+        <div class="calculator-card" data-name="percentage percent">
+            <h3>Percentage Calculator</h3>
+            <p>Calculate percentages of any amount quickly and easily.</p>
+
+            <div class="field">
+                <label for="percentageAmount">Enter Amount</label>
+                <input type="number" id="percentageAmount" placeholder="e.g. 1000">
+            </div>
+
+            <div class="field">
+                <label for="percentageRate">Percentage (%)</label>
+                <input type="number" id="percentageRate" placeholder="e.g. 15">
+            </div>
+
+            <button class="calculate-btn" onclick="calculatePercentage()">Calculate</button>
+
+            <div class="result" id="percentageResult">Your result will appear here.</div>
         </div>
 
-        <div class="calculator-grid" id="calculatorGrid">
+        <!-- 2 GST Calculator -->
 
-            <!-- 1. Percentage Calculator -->
+        <div class="calculator-card" data-name="gst tax sales tax">
+            <h3>GST Calculator</h3>
+            <p>Calculate GST tax and the final amount including tax.</p>
 
-            <div class="calculator-card" data-name="percentage">
-                <h3>Percentage Calculator</h3>
-
-                <div class="field">
-                    <label>Enter Amount</label>
-                    <input type="number" id="percentageAmount" placeholder="e.g. 1000">
-                </div>
-
-                <div class="field">
-                    <label>Percentage (%)</label>
-                    <input type="number" id="percentageRate" placeholder="e.g. 15">
-                </div>
-
-                <button class="calculate-btn" onclick="calculatePercentage()">
-                    Calculate
-                </button>
-
-                <div class="result" id="percentageResult">Your result will appear here.</div>
+            <div class="field">
+                <label for="gstAmount">Amount</label>
+                <input type="number" id="gstAmount" placeholder="Enter amount">
             </div>
 
-            <!-- 2. GST Calculator -->
-
-            <div class="calculator-card" data-name="gst tax">
-                <h3>GST Calculator</h3>
-
-                <div class="field">
-                    <label>Amount</label>
-                    <input type="number" id="gstAmount" placeholder="Enter amount">
-                </div>
-
-                <div class="field">
-                    <label>GST Rate (%)</label>
-                    <input type="number" id="gstRate" placeholder="e.g. 18">
-                </div>
-
-                <button class="calculate-btn" onclick="calculateGST()">
-                    Calculate
-                </button>
-
-                <div class="result" id="gstResult">Your result will appear here.</div>
+            <div class="field">
+                <label for="gstRate">GST Rate (%)</label>
+                <input type="number" id="gstRate" placeholder="e.g. 18">
             </div>
 
-            <!-- 3. Profit and Loss Calculator -->
+            <button class="calculate-btn" onclick="calculateGST()">Calculate</button>
 
-            <div class="calculator-card" data-name="profit loss">
-                <h3>Profit & Loss Calculator</h3>
-
-                <div class="field">
-                    <label>Cost Price</label>
-                    <input type="number" id="costPrice" placeholder="Enter cost price">
-                </div>
-
-                <div class="field">
-                    <label>Selling Price</label>
-                    <input type="number" id="sellingPrice" placeholder="Enter selling price">
-                </div>
-
-                <button class="calculate-btn" onclick="calculateProfit()">
-                    Calculate
-                </button>
-
-                <div class="result" id="profitResult">Your result will appear here.</div>
-            </div>
-
-            <!-- 4. Income Tax Calculator -->
-
-            <div class="calculator-card" data-name="income tax">
-                <h3>Income Tax Calculator</h3>
-
-                <div class="field">
-                    <label>Annual Income</label>
-                    <input type="number" id="annualIncome" placeholder="Enter annual income">
-                </div>
-
-                <div class="field">
-                    <label>Tax Rate (%)</label>
-                    <input type="number" id="incomeTaxRate" placeholder="Enter tax rate">
-                </div>
-
-                <button class="calculate-btn" onclick="calculateIncomeTax()">
-                    Calculate
-                </button>
-
-                <div class="result" id="incomeTaxResult">Your result will appear here.</div>
-            </div>
-
-            <!-- 5. Salary Calculator -->
-
-            <div class="calculator-card" data-name="salary">
-                <h3>Salary Calculator</h3>
-
-                <div class="field">
-                    <label>Monthly Basic Salary</label>
-                    <input type="number" id="basicSalary" placeholder="Enter basic salary">
-                </div>
-
-                <div class="field">
-                    <label>Allowances</label>
-                    <input type="number" id="allowances" placeholder="Enter allowances">
-                </div>
-
-                <div class="field">
-                    <label>Deductions</label>
-                    <input type="number" id="deductions" placeholder="Enter deductions">
-                </div>
-
-                <button class="calculate-btn" onclick="calculateSalary()">
-                    Calculate
-                </button>
-
-                <div class="result" id="salaryResult">Your result will appear here.</div>
-            </div>
-
-            <!-- 6. Discount Calculator -->
-
-            <div class="calculator-card" data-name="discount">
-                <h3>Discount Calculator</h3>
-
-                <div class="field">
-                    <label>Original Price</label>
-                    <input type="number" id="originalPrice" placeholder="Enter original price">
-                </div>
-
-                <div class="field">
-                    <label>Discount (%)</label>
-                    <input type="number" id="discountRate" placeholder="Enter discount">
-                </div>
-
-                <button class="calculate-btn" onclick="calculateDiscount()">
-                    Calculate
-                </button>
-
-                <div class="result" id="discountResult">Your result will appear here.</div>
-            </div>
-
-            <!-- 7. Loan EMI Calculator -->
-
-            <div class="calculator-card" data-name="loan emi">
-                <h3>Loan EMI Calculator</h3>
-
-                <div class="field">
-                    <label>Loan Amount</label>
-                    <input type="number" id="loanAmount" placeholder="Enter loan amount">
-                </div>
-
-                <div class="field">
-                    <label>Annual Interest Rate (%)</label>
-                    <input type="number" id="interestRate" placeholder="Enter interest rate">
-                </div>
-
-                <div class="field">
-                    <label>Loan Duration (Years)</label>
-                    <input type="number" id="loanYears" placeholder="Enter years">
-                </div>
-
-                <button class="calculate-btn" onclick="calculateEMI()">
-                    Calculate
-                </button>
-
-                <div class="result" id="emiResult">Your result will appear here.</div>
-            </div>
-
-            <!-- 8. Currency Calculator -->
-
-            <div class="calculator-card" data-name="currency converter">
-                <h3>Currency Converter</h3>
-
-                <div class="field">
-                    <label>Amount</label>
-                    <input type="number" id="currencyAmount" placeholder="Enter amount">
-                </div>
-
-                <div class="field">
-                    <label>Exchange Rate</label>
-                    <input type="number" id="exchangeRate" placeholder="Enter exchange rate">
-                </div>
-
-                <button class="calculate-btn" onclick="calculateCurrency()">
-                    Convert
-                </button>
-
-                <div class="result" id="currencyResult">Your result will appear here.</div>
-            </div>
-
-            <!-- 9. Age Calculator -->
-
-            <div class="calculator-card" data-name="age">
-                <h3>Age Calculator</h3>
-
-                <div class="field">
-                    <label>Date of Birth</label>
-                    <input type="date" id="dateOfBirth">
-                </div>
-
-                <button class="calculate-btn" onclick="calculateAge()">
-                    Calculate Age
-                </button>
-
-                <div class="result" id="ageResult">Your result will appear here.</div>
-            </div>
-
-            <!-- 10. Markup Calculator -->
-
-            <div class="calculator-card" data-name="markup">
-                <h3>Markup Calculator</h3>
-
-                <div class="field">
-                    <label>Cost Price</label>
-                    <input type="number" id="markupCost" placeholder="Enter cost price">
-                </div>
-
-                <div class="field">
-                    <label>Markup (%)</label>
-                    <input type="number" id="markupRate" placeholder="Enter markup percentage">
-                </div>
-
-                <button class="calculate-btn" onclick="calculateMarkup()">
-                    Calculate
-                </button>
-
-                <div class="result" id="markupResult">Your result will appear here.</div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- About Section -->
-
-    <section class="info-section" id="about">
-        <h2>About SmartCalc</h2>
-
-        <p>
-            SmartCalc is a free online calculator website designed to make
-            everyday calculations simple and convenient.
-        </p>
-
-        <p>
-            You can calculate percentages, GST, profit and loss, income tax,
-            salary, discounts, loan EMI, currency conversions, age and markup.
-        </p>
-
-        <p>
-            Our goal is to provide simple and easy-to-use calculation tools
-            for students, professionals, business owners and everyone.
-        </p>
-    </section>
-
-    <!-- FAQ Section -->
-
-    <section class="info-section" id="faq">
-        <h2>Frequently Asked Questions</h2>
-
-        <div class="faq-item">
-            <h3>Is SmartCalc free to use?</h3>
-            <p>Yes. All calculators on SmartCalc are free to use.</p>
+            <div class="result" id="gstResult">Your result will appear here.</div>
         </div>
 
-        <div class="faq-item">
-            <h3>Can I use SmartCalc on my mobile phone?</h3>
-            <p>Yes. SmartCalc works on mobile phones, tablets and computers.</p>
+        <!-- 3 Profit and Loss Calculator -->
+
+        <div class="calculator-card" data-name="profit loss business">
+            <h3>Profit & Loss Calculator</h3>
+            <p>Find your business profit, loss and percentage.</p>
+
+            <div class="field">
+                <label for="costPrice">Cost Price</label>
+                <input type="number" id="costPrice" placeholder="Enter cost price">
+            </div>
+
+            <div class="field">
+                <label for="sellingPrice">Selling Price</label>
+                <input type="number" id="sellingPrice" placeholder="Enter selling price">
+            </div>
+
+            <button class="calculate-btn" onclick="calculateProfit()">Calculate</button>
+
+            <div class="result" id="profitResult">Your result will appear here.</div>
         </div>
 
-        <div class="faq-item">
-            <h3>How can I calculate GST?</h3>
-            <p>Enter your amount and GST percentage, then click Calculate.</p>
+        <!-- 4 Income Tax Calculator -->
+
+        <div class="calculator-card" data-name="income tax pakistan">
+            <h3>Income Tax Calculator</h3>
+            <p>Estimate income tax using your selected tax percentage.</p>
+
+            <div class="field">
+                <label for="annualIncome">Annual Income</label>
+                <input type="number" id="annualIncome" placeholder="Enter annual income">
+            </div>
+
+            <div class="field">
+                <label for="incomeTaxRate">Tax Rate (%)</label>
+                <input type="number" id="incomeTaxRate" placeholder="Enter tax rate">
+            </div>
+
+            <button class="calculate-btn" onclick="calculateIncomeTax()">Calculate</button>
+
+            <div class="result" id="incomeTaxResult">Your result will appear here.</div>
         </div>
 
-        <div class="faq-item">
-            <h3>Does the currency converter use live exchange rates?</h3>
-            <p>No. You must enter the exchange rate manually.</p>
+        <!-- 5 Salary Calculator -->
+
+        <div class="calculator-card" data-name="salary monthly salary">
+            <h3>Salary Calculator</h3>
+            <p>Calculate gross salary and take-home salary after deductions.</p>
+
+            <div class="field">
+                <label for="basicSalary">Monthly Basic Salary</label>
+                <input type="number" id="basicSalary" placeholder="Enter basic salary">
+            </div>
+
+            <div class="field">
+                <label for="allowances">Allowances</label>
+                <input type="number" id="allowances" placeholder="Enter allowances">
+            </div>
+
+            <div class="field">
+                <label for="deductions">Deductions</label>
+                <input type="number" id="deductions" placeholder="Enter deductions">
+            </div>
+
+            <button class="calculate-btn" onclick="calculateSalary()">Calculate</button>
+
+            <div class="result" id="salaryResult">Your result will appear here.</div>
         </div>
 
-        <div class="faq-item">
-            <h3>Does the income tax calculator use official tax slabs?</h3>
-            <p>No. It calculates tax using the percentage rate entered by the user.</p>
+        <!-- 6 Discount Calculator -->
+
+        <div class="calculator-card" data-name="discount sale price">
+            <h3>Discount Calculator</h3>
+            <p>Calculate discount amounts and final selling prices.</p>
+
+            <div class="field">
+                <label for="originalPrice">Original Price</label>
+                <input type="number" id="originalPrice" placeholder="Enter original price">
+            </div>
+
+            <div class="field">
+                <label for="discountRate">Discount (%)</label>
+                <input type="number" id="discountRate" placeholder="Enter discount">
+            </div>
+
+            <button class="calculate-btn" onclick="calculateDiscount()">Calculate</button>
+
+            <div class="result" id="discountResult">Your result will appear here.</div>
         </div>
 
-        <div class="faq-item">
-            <h3>Do I need to create an account?</h3>
-            <p>No. You can use the calculators without creating an account.</p>
+        <!-- 7 Loan EMI Calculator -->
+
+        <div class="calculator-card" data-name="loan emi installment">
+            <h3>Loan EMI Calculator</h3>
+            <p>Estimate monthly loan payments, interest and total repayment.</p>
+
+            <div class="field">
+                <label for="loanAmount">Loan Amount</label>
+                <input type="number" id="loanAmount" placeholder="Enter loan amount">
+            </div>
+
+            <div class="field">
+                <label for="interestRate">Annual Interest Rate (%)</label>
+                <input type="number" id="interestRate" placeholder="Enter interest rate">
+            </div>
+
+            <div class="field">
+                <label for="loanYears">Loan Duration (Years)</label>
+                <input type="number" id="loanYears" placeholder="Enter years">
+            </div>
+
+            <button class="calculate-btn" onclick="calculateEMI()">Calculate</button>
+
+            <div class="result" id="emiResult">Your result will appear here.</div>
         </div>
-    </section>
 
-    <!-- Contact Section -->
+        <!-- 8 Currency Converter -->
 
-    <section class="info-section" id="contact">
-        <h2>Contact Us</h2>
+        <div class="calculator-card" data-name="currency converter exchange rate">
+            <h3>Currency Converter</h3>
+            <p>Convert currencies using an exchange rate you provide.</p>
 
-        <p>
-            Have a question or suggestion? You can contact us by email.
-        </p>
+            <div class="field">
+                <label for="currencyAmount">Amount</label>
+                <input type="number" id="currencyAmount" placeholder="Enter amount">
+            </div>
 
-        <p>
-            Email: <a href="mailto:contact.smartcalc@gmail.com">
-                contact.smartcalc@gmail.com
-            </a>
-        </p>
-    </section>
+            <div class="field">
+                <label for="exchangeRate">Exchange Rate</label>
+                <input type="number" id="exchangeRate" placeholder="Enter exchange rate">
+            </div>
 
-    <!-- Privacy Policy -->
+            <button class="calculate-btn" onclick="calculateCurrency()">Convert</button>
 
-    <section class="info-section" id="privacy">
-        <h2>Privacy Policy</h2>
+            <div class="result" id="currencyResult">Your result will appear here.</div>
+        </div>
 
-        <p>
-            SmartCalc provides online calculators for general use.
-            Calculations are performed in your browser.
-        </p>
+        <!-- 9 Age Calculator -->
 
-        <p>
-            We do not require users to create accounts or submit personal
-            information to use the calculators.
-        </p>
+        <div class="calculator-card" data-name="age date of birth">
+            <h3>Age Calculator</h3>
+            <p>Calculate your age in years, months and days.</p>
 
-        <p>
-            Third-party services, if added in the future, may use cookies
-            or similar technologies according to their own privacy policies.
-        </p>
-    </section>
+            <div class="field">
+                <label for="dateOfBirth">Date of Birth</label>
+                <input type="date" id="dateOfBirth">
+            </div>
+
+            <button class="calculate-btn" onclick="calculateAge()">Calculate Age</button>
+
+            <div class="result" id="ageResult">Your result will appear here.</div>
+        </div>
+
+        <!-- 10 Markup Calculator -->
+
+        <div class="calculator-card" data-name="markup price business">
+            <h3>Markup Calculator</h3>
+            <p>Calculate markup amount and selling price from cost.</p>
+
+            <div class="field">
+                <label for="markupCost">Cost Price</label>
+                <input type="number" id="markupCost" placeholder="Enter cost price">
+            </div>
+
+            <div class="field">
+                <label for="markupRate">Markup (%)</label>
+                <input type="number" id="markupRate" placeholder="Enter markup percentage">
+            </div>
+
+            <button class="calculate-btn" onclick="calculateMarkup()">Calculate</button>
+
+            <div class="result" id="markupResult">Your result will appear here.</div>
+        </div>
+
+    </div>
+</section>
+
+<!-- SEO Information -->
+
+<section class="info-section" id="about">
+    <h2>About SmartCalc - Free Online Calculation Tools</h2>
+
+    <p>
+        SmartCalc is a free online calculator website designed to make
+        everyday mathematical and financial calculations simple.
+        Our tools are available to students, professionals, business
+        owners and individuals.
+    </p>
+
+    <p>
+        You can use our percentage calculator, GST calculator,
+        profit and loss calculator, income tax calculator,
+        salary calculator, discount calculator, loan EMI calculator,
+        currency converter, age calculator and markup calculator.
+    </p>
+
+    <h3>Easy Calculations for Everyday Use</h3>
+
+    <p>
+        SmartCalc helps users perform common calculations without
+        complicated steps. Enter your values, click Calculate and
+        view your result instantly.
+    </p>
+
+    <h3>Free Online Financial Calculators</h3>
+
+    <p>
+        Our financial calculators can help with basic estimates
+        involving taxes, salaries, discounts, business profits,
+        loans and other financial calculations. Results are estimates
+        and should be checked before making important financial decisions.
+    </p>
+</section>
+
+<!-- FAQ -->
+
+<section class="info-section" id="faq">
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="faq-item">
+        <h3>Is SmartCalc free to use?</h3>
+        <p>Yes. SmartCalc provides free online calculators without requiring an account.</p>
+    </div>
+
+    <div class="faq-item">
+        <h3>How do I calculate a percentage?</h3>
+        <p>Enter an amount and percentage in the percentage calculator. The result is calculated by multiplying the amount by the percentage and dividing by 100.</p>
+    </div>
+
+    <div class="faq-item">
+        <h3>How do I calculate GST?</h3>
+        <p>Enter the amount and GST rate. SmartCalc calculates the tax amount and total including GST.</p>
+    </div>
+
+    <div class="faq-item">
+        <h3>Can I calculate profit and loss?</h3>
+        <p>Yes. Enter the cost price and selling price to calculate profit or loss and its percentage.</p>
+    </div>
+
+    <div class="faq-item">
+        <h3>Does the income tax calculator use official Pakistan tax slabs?</h3>
+        <p>No. It uses the tax percentage entered by the user. It does not automatically apply official tax slabs.</p>
+    </div>
+
+    <div class="faq-item">
+        <h3>Can I calculate my monthly salary?</h3>
+        <p>Yes. Enter your basic salary, allowances and deductions to calculate your estimated net salary.</p>
+    </div>
+
+    <div class="faq-item">
+        <h3>Does the currency converter use live exchange rates?</h3>
+        <p>No. You must enter the exchange rate manually. The calculator does not retrieve live market rates.</p>
+    </div>
+
+    <div class="faq-item">
+        <h3>Can I use SmartCalc on my mobile phone?</h3>
+        <p>Yes. SmartCalc is designed to work on mobile phones, tablets and computers.</p>
+    </div>
+
+    <div class="faq-item">
+        <h3>Do I need to install an application?</h3>
+        <p>No. You can access SmartCalc directly through your web browser.</p>
+    </div>
+</section>
+
+<!-- Contact -->
+
+<section class="info-section" id="contact">
+    <h2>Contact SmartCalc</h2>
+
+    <p>
+        Have a question, suggestion or feedback about SmartCalc?
+        You can contact us by email.
+    </p>
+
+    <p>
+        Email:
+        <a href="mailto:contact.smartcalc@gmail.com">
+            contact.smartcalc@gmail.com
+        </a>
+    </p>
+</section>
+
+<!-- Privacy Policy -->
+
+<section class="info-section" id="privacy">
+    <h2>Privacy Policy</h2>
+
+    <p>
+        SmartCalc provides online calculation tools. The calculators
+        perform calculations in your browser and do not require an account.
+    </p>
+
+    <p>
+        SmartCalc uses Google Analytics to understand website traffic
+        and visitor engagement. Google Analytics may use cookies and
+        similar technologies to collect usage information.
+    </p>
+
+    <p>
+        You can learn more about Google's privacy practices at
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">
+            Google's Privacy Policy
+        </a>.
+    </p>
+</section>
 
 </main>
 
@@ -654,6 +724,7 @@
     <p style="margin-top: 8px;">
         <a href="#home">Home</a>
         <a href="#about">About</a>
+        <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
         <a href="#privacy">Privacy Policy</a>
     </p>
@@ -661,19 +732,15 @@
 
 <script>
 
-    // Helper function for reading numbers
+    // Helper functions
 
     function getNumber(id) {
         return parseFloat(document.getElementById(id).value);
     }
 
-    // Helper function for displaying results
-
     function showResult(id, message) {
         document.getElementById(id).innerHTML = message;
     }
-
-    // Format numbers
 
     function formatNumber(number) {
         return number.toLocaleString("en-US", {
@@ -952,18 +1019,15 @@
         const searchValue = document
             .getElementById("searchInput")
             .value
-            .toLowerCase();
+            .toLowerCase()
+            .trim();
 
         const cards = document.querySelectorAll(".calculator-card");
 
         cards.forEach(function(card) {
             const name = card.getAttribute("data-name");
 
-            if (name.includes(searchValue)) {
-                card.style.display = "block";
-            } else {
-                card.style.display = "none";
-            }
+            card.style.display = name.includes(searchValue) ? "block" : "none";
         });
     }
 
