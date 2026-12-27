@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ra7643655-tech.github.io/smartcalc/sitemap.xml
