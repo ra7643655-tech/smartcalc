@@ -1,135 +1,576 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SmartCalc offers free online percentage, tax, GST, salary, loan, currency and business calculators.">
+<meta name="theme-color" content="#102b52">
 <title>SmartCalc - Free Online Calculators</title>
+
 <style>
-* { box-sizing: border-box; }
+:root {
+  --navy:#102b52;
+  --blue:#2876d2;
+  --light:#f4f7fc;
+  --text:#1e293b;
+  --muted:#64748b;
+  --border:#e2e8f0;
+  --green:#087a50;
+}
+* {box-sizing:border-box}
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f5f7fb;
-  color: #202b3c;
+  margin:0;
+  font-family:Arial, sans-serif;
+  color:var(--text);
+  background:var(--light);
 }
 header {
-  background: #174ea6;
-  color: white;
-  padding: 24px 15px;
-  text-align: center;
+  background:var(--navy);
+  color:white;
+  padding:22px 6%;
 }
-header h1 { margin: 0 0 8px; }
+.nav {
+  max-width:1150px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo {font-size:27px;font-weight:800}
+.nav a {
+  color:white;
+  text-decoration:none;
+  margin-left:18px;
+  font-size:14px;
+}
+.hero {
+  background:var(--navy);
+  color:white;
+  text-align:center;
+  padding:55px 18px 65px;
+}
+.hero h1 {
+  font-size:clamp(30px,5vw,48px);
+  margin:0 0 14px;
+}
+.hero p {color:#d3e2f5;font-size:17px}
+.search {
+  display:block;
+  max-width:520px;
+  width:100%;
+  margin:28px auto 0;
+  padding:15px;
+  border:0;
+  border-radius:10px;
+  font-size:16px;
+}
 main {
-  max-width: 850px;
-  margin: 30px auto;
-  padding: 15px;
+  max-width:1150px;
+  margin:40px auto;
+  padding:0 18px;
 }
-.card {
-  background: white;
-  padding: 22px;
-  border-radius: 12px;
-  margin-bottom: 18px;
-  box-shadow: 0 2px 10px #0000000d;
+.section-title {margin-bottom:8px}
+.subtitle {color:var(--muted);margin-top:0}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;
+  margin-top:25px;
 }
-input, button {
-  width: 100%;
-  padding: 12px;
-  margin-top: 10px;
-  border-radius: 7px;
-  font-size: 16px;
+.tool {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:20px;
+  cursor:pointer;
+  transition:.2s;
 }
-input { border: 1px solid #ccd3df; }
+.tool:hover {
+  border-color:var(--blue);
+  transform:translateY(-3px);
+  box-shadow:0 8px 20px #102b5210;
+}
+.tool .symbol {
+  font-size:25px;
+  margin-bottom:12px;
+}
+.tool h3 {margin:0 0 7px;font-size:17px}
+.tool p {color:var(--muted);font-size:13px;margin:0}
+.calculator {
+  display:none;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:25px;
+  margin-top:30px;
+  max-width:650px;
+}
+.calculator.active {display:block}
+.calculator h2 {margin-top:0}
+.field {margin:18px 0}
+.field label {
+  display:block;
+  font-weight:600;
+  font-size:14px;
+  margin-bottom:8px;
+}
+.field input {
+  width:100%;
+  padding:13px;
+  border:1px solid #cbd5e1;
+  border-radius:8px;
+  font-size:16px;
+}
+.field input:focus {
+  outline:2px solid #bfdbfe;
+  border-color:var(--blue);
+}
+.actions {display:flex;gap:10px;flex-wrap:wrap}
 button {
-  background: #174ea6;
-  color: white;
-  border: none;
-  cursor: pointer;
+  border:0;
+  padding:13px 20px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:600;
+  font-size:14px;
 }
-button:hover { background: #103b80; }
+.calculate {background:var(--blue);color:white}
+.reset {background:#eaf0f8;color:var(--navy)}
+.back {
+  background:transparent;
+  color:var(--blue);
+  padding-left:0;
+  margin-bottom:12px;
+}
 .result {
-  margin-top: 15px;
-  font-weight: bold;
-  color: #087a45;
+  display:none;
+  background:#ecfdf5;
+  color:var(--green);
+  border:1px solid #bbf7d0;
+  border-radius:9px;
+  padding:16px;
+  margin-top:18px;
+  line-height:1.8;
+  overflow-wrap:anywhere;
+}
+.result.show {display:block}
+.result strong {font-size:19px}
+.info {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:23px;
+  margin-top:35px;
+  line-height:1.7;
 }
 footer {
-  text-align: center;
-  padding: 20px;
-  color: #667085;
+  background:var(--navy);
+  color:white;
+  text-align:center;
+  padding:30px 15px;
+  margin-top:55px;
+}
+footer p {color:#cbd5e1;font-size:13px}
+footer a {color:white;margin:0 8px;font-size:13px}
+.hidden {display:none!important}
+@media(max-width:600px) {
+  .nav {align-items:flex-start;gap:12px;flex-direction:column}
+  .nav a {margin:0 12px 0 0}
+  .hero {padding:40px 15px}
+  .calculator {padding:19px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>SmartCalc</h1>
-<p>Simple tools. Smarter calculations.</p>
+  <div class="nav">
+    <div class="logo">SmartCalc.</div>
+    <nav>
+      <a href="#" onclick="showHome();return false;">Home</a>
+      <a href="#calculators">Calculators</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
 </header>
 
+<section class="hero">
+  <h1>Calculate Smarter.</h1>
+  <p>Free, simple and useful calculators for everyday life and business.</p>
+  <input class="search" id="search" type="search"
+    placeholder="Search calculators..."
+    oninput="searchTools()">
+</section>
+
 <main>
-<section class="card">
+
+<section id="home">
+  <h2 class="section-title">Explore Our Calculators</h2>
+  <p class="subtitle">Choose a calculator to get started. No registration required.</p>
+
+  <div class="grid" id="toolGrid">
+
+    <div class="tool" data-title="percentage" onclick="openCalc('percentage')">
+      <div class="symbol">％</div>
+      <h3>Percentage Calculator</h3>
+      <p>Calculate percentages of any number.</p>
+    </div>
+
+    <div class="tool" data-title="gst sales tax" onclick="openCalc('gst')">
+      <div class="symbol">🧾</div>
+      <h3>GST Calculator</h3>
+      <p>Calculate tax and final amount.</p>
+    </div>
+
+    <div class="tool" data-title="profit loss" onclick="openCalc('profit')">
+      <div class="symbol">📈</div>
+      <h3>Profit & Loss Calculator</h3>
+      <p>Find profit, loss and profit margin.</p>
+    </div>
+
+    <div class="tool" data-title="income tax" onclick="openCalc('tax')">
+      <div class="symbol">💰</div>
+      <h3>Income Tax Calculator</h3>
+      <p>Estimate tax using your own tax rate.</p>
+    </div>
+
+    <div class="tool" data-title="salary" onclick="openCalc('salary')">
+      <div class="symbol">💼</div>
+      <h3>Salary Calculator</h3>
+      <p>Calculate take-home salary.</p>
+    </div>
+
+    <div class="tool" data-title="discount" onclick="openCalc('discount')">
+      <div class="symbol">🏷️</div>
+      <h3>Discount Calculator</h3>
+      <p>Find savings and discounted prices.</p>
+    </div>
+
+    <div class="tool" data-title="loan emi" onclick="openCalc('loan')">
+      <div class="symbol">🏦</div>
+      <h3>Loan Calculator</h3>
+      <p>Estimate monthly loan payments.</p>
+    </div>
+
+    <div class="tool" data-title="currency exchange conversion" onclick="openCalc('currency')">
+      <div class="symbol">🌍</div>
+      <h3>Currency Calculator</h3>
+      <p>Convert using an exchange rate you enter.</p>
+    </div>
+
+    <div class="tool" data-title="age birthday date" onclick="openCalc('age')">
+      <div class="symbol">🎂</div>
+      <h3>Age Calculator</h3>
+      <p>Calculate your age from date of birth.</p>
+    </div>
+
+    <div class="tool" data-title="markup selling price" onclick="openCalc('markup')">
+      <div class="symbol">📊</div>
+      <h3>Markup Calculator</h3>
+      <p>Calculate markup and selling price.</p>
+    </div>
+
+  </div>
+  <p id="noResults" class="subtitle hidden">No matching calculator found.</p>
+</section>
+
+<!-- PERCENTAGE -->
+<section class="calculator" id="percentage">
+<button class="back" onclick="showHome()">← All calculators</button>
 <h2>Percentage Calculator</h2>
-<input type="number" id="percent" placeholder="Enter percentage">
-<input type="number" id="number" placeholder="Enter number">
-<button onclick="percentage()">Calculate</button>
+<div class="field"><label>Percentage (%)</label><input id="p1" type="number" step="any" placeholder="e.g. 20"></div>
+<div class="field"><label>Number</label><input id="p2" type="number" step="any" placeholder="e.g. 500"></div>
+<div class="actions"><button class="calculate" onclick="calculate('percentage')">Calculate</button><button class="reset" onclick="resetCalc('percentage')">Reset</button></div>
 <div class="result" id="percentageResult"></div>
 </section>
 
-<section class="card">
-<h2>GST Calculator (18%)</h2>
-<input type="number" id="amount" placeholder="Enter amount">
-<button onclick="gst()">Calculate GST</button>
+<!-- GST -->
+<section class="calculator" id="gst">
+<button class="back" onclick="showHome()">← All calculators</button>
+<h2>GST Calculator</h2>
+<div class="field"><label>Amount before tax</label><input id="g1" type="number" min="0" step="any" placeholder="Enter amount"></div>
+<div class="field"><label>GST rate (%)</label><input id="g2" type="number" min="0" step="any" value="18"></div>
+<div class="actions"><button class="calculate" onclick="calculate('gst')">Calculate</button><button class="reset" onclick="resetCalc('gst')">Reset</button></div>
 <div class="result" id="gstResult"></div>
 </section>
 
-<section class="card">
-<h2>Profit and Loss Calculator</h2>
-<input type="number" id="cost" placeholder="Cost price">
-<input type="number" id="selling" placeholder="Selling price">
-<button onclick="profit()">Calculate Profit/Loss</button>
+<!-- PROFIT -->
+<section class="calculator" id="profit">
+<button class="back" onclick="showHome()">← All calculators</button>
+<h2>Profit & Loss Calculator</h2>
+<div class="field"><label>Cost price</label><input id="pr1" type="number" min="0" step="any"></div>
+<div class="field"><label>Selling price</label><input id="pr2" type="number" min="0" step="any"></div>
+<div class="actions"><button class="calculate" onclick="calculate('profit')">Calculate</button><button class="reset" onclick="resetCalc('profit')">Reset</button></div>
 <div class="result" id="profitResult"></div>
 </section>
+
+<!-- TAX -->
+<section class="calculator" id="tax">
+<button class="back" onclick="showHome()">← All calculators</button>
+<h2>Income Tax Calculator</h2>
+<p class="subtitle">Simple tax estimate using a rate you provide. This is not an official tax assessment.</p>
+<div class="field"><label>Annual taxable income</label><input id="t1" type="number" min="0" step="any"></div>
+<div class="field"><label>Tax rate (%)</label><input id="t2" type="number" min="0" max="100" step="any" placeholder="Enter applicable rate"></div>
+<div class="actions"><button class="calculate" onclick="calculate('tax')">Calculate</button><button class="reset" onclick="resetCalc('tax')">Reset</button></div>
+<div class="result" id="taxResult"></div>
+</section>
+
+<!-- SALARY -->
+<section class="calculator" id="salary">
+<button class="back" onclick="showHome()">← All calculators</button>
+<h2>Salary Calculator</h2>
+<div class="field"><label>Gross monthly salary</label><input id="s1" type="number" min="0" step="any"></div>
+<div class="field"><label>Total monthly deductions</label><input id="s2" type="number" min="0" step="any" value="0"></div>
+<div class="actions"><button class="calculate" onclick="calculate('salary')">Calculate</button><button class="reset" onclick="resetCalc('salary')">Reset</button></div>
+<div class="result" id="salaryResult"></div>
+</section>
+
+<!-- DISCOUNT -->
+<section class="calculator" id="discount">
+<button class="back" onclick="showHome()">← All calculators</button>
+<h2>Discount Calculator</h2>
+<div class="field"><label>Original price</label><input id="d1" type="number" min="0" step="any"></div>
+<div class="field"><label>Discount (%)</label><input id="d2" type="number" min="0" max="100" step="any"></div>
+<div class="actions"><button class="calculate" onclick="calculate('discount')">Calculate</button><button class="reset" onclick="resetCalc('discount')">Reset</button></div>
+<div class="result" id="discountResult"></div>
+</section>
+
+<!-- LOAN -->
+<section class="calculator" id="loan">
+<button class="back" onclick="showHome()">← All calculators</button>
+<h2>Loan Calculator</h2>
+<div class="field"><label>Loan amount</label><input id="l1" type="number" min="0" step="any"></div>
+<div class="field"><label>Annual interest rate (%)</label><input id="l2" type="number" min="0" step="any"></div>
+<div class="field"><label>Loan term (years)</label><input id="l3" type="number" min="0.01" step="any"></div>
+<div class="actions"><button class="calculate" onclick="calculate('loan')">Calculate</button><button class="reset" onclick="resetCalc('loan')">Reset</button></div>
+<div class="result" id="loanResult"></div>
+</section>
+
+<!-- CURRENCY -->
+<section class="calculator" id="currency">
+<button class="back" onclick="showHome()">← All calculators</button>
+<h2>Currency Calculator</h2>
+<p class="subtitle">Enter a current exchange rate from a trusted source. This tool does not fetch live rates.</p>
+<div class="field"><label>Amount to convert</label><input id="c1" type="number" min="0" step="any"></div>
+<div class="field"><label>Exchange rate (1 source unit = ? target units)</label><input id="c2" type="number" min="0" step="any" placeholder="e.g. 278"></div>
+<div class="field"><label>Source currency</label><input id="c3" type="text" placeholder="e.g. USD"></div>
+<div class="field"><label>Target currency</label><input id="c4" type="text" placeholder="e.g. PKR"></div>
+<div class="actions"><button class="calculate" onclick="calculate('currency')">Convert</button><button class="reset" onclick="resetCalc('currency')">Reset</button></div>
+<div class="result" id="currencyResult"></div>
+</section>
+
+<!-- AGE -->
+<section class="calculator" id="age">
+<button class="back" onclick="showHome()">← All calculators</button>
+<h2>Age Calculator</h2>
+<div class="field"><label>Date of birth</label><input id="a1" type="date"></div>
+<div class="actions"><button class="calculate" onclick="calculate('age')">Calculate Age</button><button class="reset" onclick="resetCalc('age')">Reset</button></div>
+<div class="result" id="ageResult"></div>
+</section>
+
+<!-- MARKUP -->
+<section class="calculator" id="markup">
+<button class="back" onclick="showHome()">← All calculators</button>
+<h2>Markup Calculator</h2>
+<div class="field"><label>Cost price</label><input id="m1" type="number" min="0" step="any"></div>
+<div class="field"><label>Markup (%)</label><input id="m2" type="number" min="0" step="any"></div>
+<div class="actions"><button class="calculate" onclick="calculate('markup')">Calculate</button><button class="reset" onclick="resetCalc('markup')">Reset</button></div>
+<div class="result" id="markupResult"></div>
+</section>
+
+<section class="info" id="about">
+<h2>About SmartCalc</h2>
+<p>SmartCalc is a collection of simple online calculators designed to help people with everyday mathematics, personal finance and business calculations. Our goal is to make calculations easy and accessible.</p>
+</section>
+
+<section class="info" id="contact">
+<h2>Contact Us</h2>
+<p>For questions, corrections or suggestions about SmartCalc, please contact the website owner through your preferred contact email.</p>
+</section>
+
+<section class="info" id="privacy">
+<h2>Privacy Policy</h2>
+<p>These calculators perform calculations in your browser. The values you enter into the calculators are not intentionally sent to a server by this website. This website may use third-party services such as advertising or analytics in the future. Their own privacy policies may apply.</p>
+</section>
+
 </main>
 
 <footer>
-<p>© 2026 SmartCalc. All rights reserved.</p>
+<strong>SmartCalc.</strong>
+<p>Free tools for everyday calculations.</p>
+<a href="#" onclick="showHome();return false;">Home</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+<a href="#privacy">Privacy Policy</a>
+<p>© <span id="year"></span> SmartCalc. All rights reserved.</p>
 </footer>
 
 <script>
-function percentage() {
-  let p = Number(document.getElementById("percent").value);
-  let n = Number(document.getElementById("number").value);
-  if (!document.getElementById("percent").value || !document.getElementById("number").value) {
-    document.getElementById("percentageResult").innerText = "Please enter both values.";
-    return;
-  }
-  document.getElementById("percentageResult").innerText =
-    "Result: " + (p * n / 100).toFixed(2);
+const ids = [
+"percentage","gst","profit","tax","salary",
+"discount","loan","currency","age","markup"
+];
+
+function showHome() {
+  ids.forEach(id => document.getElementById(id).classList.remove("active"));
+  document.getElementById("home").classList.remove("hidden");
+  document.getElementById("search").value = "";
+  searchTools();
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function gst() {
-  let a = Number(document.getElementById("amount").value);
-  if (!document.getElementById("amount").value) {
-    document.getElementById("gstResult").innerText = "Please enter an amount.";
-    return;
-  }
-  let tax = a * 0.18;
-  document.getElementById("gstResult").innerText =
-    "GST: " + tax.toFixed(2) + " | Total: " + (a + tax).toFixed(2);
+function openCalc(id) {
+  document.getElementById("home").classList.add("hidden");
+  ids.forEach(x => document.getElementById(x).classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.getElementById(id).scrollIntoView({behavior:"smooth"});
 }
 
-function profit() {
-  let c = Number(document.getElementById("cost").value);
-  let s = Number(document.getElementById("selling").value);
-  if (!document.getElementById("cost").value || !document.getElementById("selling").value) {
-    document.getElementById("profitResult").innerText = "Please enter both prices.";
-    return;
-  }
-  let difference = s - c;
-  document.getElementById("profitResult").innerText =
-    difference >= 0
-    ? "Profit: " + difference.toFixed(2)
-    : "Loss: " + Math.abs(difference).toFixed(2);
+function searchTools() {
+  const term = document.getElementById("search").value.toLowerCase().trim();
+  const cards = document.querySelectorAll(".tool");
+  let found = 0;
+  cards.forEach(card => {
+    const match = card.dataset.title.includes(term);
+    card.classList.toggle("hidden",!match);
+    if(match) found++;
+  });
+  document.getElementById("noResults").classList.toggle("hidden",found!==0);
 }
+
+function value(id) {
+  return document.getElementById(id).value.trim();
+}
+
+function number(id) {
+  return Number(value(id));
+}
+
+function valid(idsToCheck) {
+  for(const id of idsToCheck) {
+    const el = document.getElementById(id);
+    if(!el.value.trim() || !Number.isFinite(Number(el.value))) {
+      alert("Please enter all required numbers.");
+      el.focus();
+      return false;
+    }
+  }
+  return true;
+}
+
+function money(n) {
+  return n.toLocaleString("en-US",{maximumFractionDigits:2,minimumFractionDigits:2});
+}
+
+function showResult(id,html) {
+  const box = document.getElementById(id+"Result");
+  box.innerHTML = html;
+  box.classList.add("show");
+}
+
+function calculate(type) {
+  let r = "";
+
+  if(type==="percentage") {
+    if(!valid(["p1","p2"])) return;
+    r = `<strong>${money(number("p1")*number("p2")/100)}</strong><br>${value("p1")}% of ${value("p2")}`;
+  }
+
+  if(type==="gst") {
+    if(!valid(["g1","g2"])) return;
+    if(number("g1")<0 || number("g2")<0) return alert("Values cannot be negative.");
+    const tax=number("g1")*number("g2")/100;
+    r = `GST amount: <strong>${money(tax)}</strong><br>Total including GST: <strong>${money(number("g1")+tax)}</strong>`;
+  }
+
+  if(type==="profit") {
+    if(!valid(["pr1","pr2"])) return;
+    if(number("pr1")<0 || number("pr2")<0) return alert("Prices cannot be negative.");
+    const diff=number("pr2")-number("pr1");
+    const margin=number("pr2")>0 ? diff/number("pr2")*100 : 0;
+    r = diff>=0
+      ? `Profit: <strong>${money(diff)}</strong><br>Profit margin: ${money(margin)}%`
+      : `Loss: <strong>${money(Math.abs(diff))}</strong><br>Loss as % of cost: ${number("pr1") ? money(Math.abs(diff)/number("pr1")*100) : "N/A"}%`;
+  }
+
+  if(type==="tax") {
+    if(!valid(["t1","t2"])) return;
+    if(number("t1")<0 || number("t2")<0 || number("t2")>100) return alert("Enter a valid income and tax rate between 0 and 100.");
+    const tax=number("t1")*number("t2")/100;
+    r = `Estimated annual tax: <strong>${money(tax)}</strong><br>Income after estimated tax: <strong>${money(number("t1")-tax)}</strong><br>Rate used: ${number("t2")}%`;
+  }
+
+  if(type==="salary") {
+    if(!valid(["s1","s2"])) return;
+    if(number("s1")<0 || number("s2")<0 || number("s2")>number("s1")) return alert("Please check your salary and deductions.");
+    r = `Net monthly salary: <strong>${money(number("s1")-number("s2"))}</strong><br>Estimated annual net salary: ${money((number("s1")-number("s2"))*12)}`;
+  }
+
+  if(type==="discount") {
+    if(!valid(["d1","d2"])) return;
+    if(number("d1")<0 || number("d2")<0 || number("d2")>100) return alert("Enter a discount between 0 and 100.");
+    const saving=number("d1")*number("d2")/100;
+    r = `You save: <strong>${money(saving)}</strong><br>Final price: <strong>${money(number("d1")-saving)}</strong>`;
+  }
+
+  if(type==="loan") {
+    if(!valid(["l1","l2","l3"])) return;
+    const principal=number("l1"), rate=number("l2")/1200, months=number("l3")*12;
+    if(principal<=0 || number("l2")<0 || months<=0) return alert("Please enter valid positive loan details.");
+    const payment=rate===0 ? principal/months : principal*rate/(1-Math.pow(1+rate,-months));
+    r = `Estimated monthly payment: <strong>${money(payment)}</strong><br>Total payments: ${money(payment*months)}<br>Total interest: ${money(payment*months-principal)}`;
+  }
+
+  if(type==="currency") {
+    if(!valid(["c1","c2"])) return;
+    if(number("c1")<0 || number("c2")<=0) return alert("Enter a valid amount and positive exchange rate.");
+    const from=value("c3").toUpperCase() || "Source";
+    const to=value("c4").toUpperCase() || "Target";
+    r = `${money(number("c1"))} ${from} = <strong>${money(number("c1")*number("c2"))} ${to}</strong><br>Rate used: 1 ${from} = ${number("c2")} ${to}`;
+  }
+
+  if(type==="age") {
+    if(!value("a1")) return alert("Please enter your date of birth.");
+    const dob=new Date(value("a1")+"T00:00:00");
+    const today=new Date();
+    if(isNaN(dob.getTime()) || dob>today) return alert("Please enter a valid past date.");
+    let years=today.getFullYear()-dob.getFullYear();
+    let months=today.getMonth()-dob.getMonth();
+    let days=today.getDate()-dob.getDate();
+    if(days<0) {
+      months--;
+      days+=new Date(today.getFullYear(),today.getMonth(),0).getDate();
+    }
+    if(months<0) {years--;months+=12;}
+    r = `Your age is: <strong>${years} years, ${months} months and ${days} days</strong>`;
+  }
+
+  if(type==="markup") {
+    if(!valid(["m1","m2"])) return;
+    if(number("m1")<0 || number("m2")<0) return alert("Values cannot be negative.");
+    const increase=number("m1")*number("m2")/100;
+    r = `Markup amount: <strong>${money(increase)}</strong><br>Selling price: <strong>${money(number("m1")+increase)}</strong>`;
+  }
+
+  showResult(type,r);
+}
+
+function resetCalc(type) {
+  const section=document.getElementById(type);
+  section.querySelectorAll("input").forEach(input => {
+    if(input.id==="g2") input.value="18";
+    else if(input.id==="s2") input.value="0";
+    else input.value="";
+  });
+  const result=document.getElementById(type+"Result");
+  result.innerHTML="";
+  result.classList.remove("show");
+}
+
+document.getElementById("year").textContent=new Date().getFullYear();
 </script>
 
 </body>
